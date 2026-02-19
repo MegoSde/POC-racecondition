@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Ingen søgeparametre skal crawles
+Disallow: /api/
+
+Sitemap: https://localhost:8443/sitemap.xml

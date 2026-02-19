@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <link rel="preload" href="/styles.css" as="style">
+    <link rel="preload" href="/app.js" as="script">
+    
+    <meta charset="utf-8">
+    <title>Racecondition Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Demo system for café bordreservationer. Bruges til at demonstrere race conditions og forskellige systemarkitekturer i web- og databasesystemer.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+</head>
+<body>
+<header class="topbar" role="banner">
+    <h1>Booking</h1>
+
+    <div class="arch-picker">
+        <label for="arch">Arkitektur</label>
+        <select id="arch"></select>
+    </div>
+</header>
+<main role="main">
+<div class="controls">
+    <label>
+        Dato
+        <input type="date" id="date">
+    </label>
+
+    <label>
+        Antal pladser
+        <input type="number" id="size" value="2" min="1">
+    </label>
+
+    <button id="btnLoad" type="button">Opdater</button>
+</div>
+
+<div id="status" class="status"></div>
+
+<div id="grid" class="grid"></div>
+
+    <div class="booking">
+        <div class="booking-summary">
+            <div class="title">Valgt reservation</div>
+            <div class="value" id="bookingSummary">Vælg et tidspunkt</div>
+        </div>
+
+        <label>
+            Navn
+            <input id="name" placeholder="Navn" autocomplete="name">
+        </label>
+
+        <input id="time" type="time" value="14:00" hidden>
+
+        <button id="btnReserve" type="button" disabled>Book</button>
+    </div>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

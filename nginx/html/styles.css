@@ -1,0 +1,277 @@
+body { font-family: Arial; margin: 40px; }
+
+.controls {
+    display: flex;
+    gap: 14px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.controls label, .booking label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.controls input, .booking input {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    min-width: 180px;
+}
+
+.controls button, .booking button {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    background: #f6f6f6;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.controls button:hover, .booking button:hover { border-color: #bbb; }
+
+.status { margin: 12px 0; padding: 8px 10px; border-radius: 10px; }
+.status.info { background: #f3f6ff; }
+.status.ok { background: #e9ffe9; }
+.status.warn { background: #fff6dd; }
+.status.error { background: #ffe9e9; }
+
+/* Grid container */
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+}
+
+/* One row per hour: label + 4 slots */
+.hour-row {
+    display: grid;
+    grid-template-columns: 54px repeat(4, minmax(120px, 1fr));
+    gap: 4px;
+    align-items: center;
+}
+
+.hour-label {
+    font-weight: 700;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* Slot card - compact */
+.slot {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 2px 8px;
+}
+
+/* clickable slots */
+.slot.clickable { cursor: pointer; }
+.slot.clickable:hover { border-color: #bbb; }
+
+/* disabled / not enough seats */
+.slot.disabled {
+    background: #f1f1f1;
+    border-color: #d0d0d0;
+    color: #4F4F4F;
+    cursor: not-allowed;
+}
+
+.slot.disabled .slot-time {
+    color: #4F4F4F;
+    font-weight: 700;
+}
+
+.slot.disabled .slot-seats,
+.slot.disabled .slot-booked {
+    color: #7a7a7a;
+}
+
+
+/* dummy slots (after last possible booking) */
+.slot.dummy {
+    background: #fafafa;
+    border-color: #efefef;
+    color: #545454;
+    pointer-events: none;
+}
+
+/* Selected start slot */
+.slot.selected {
+    background: #1e63ff;
+    border-color: #1e63ff;
+    color: #fff;
+}
+
+/* Affected slots within the 2-hour window */
+.slot.affected:not(.selected) {
+    background: #e9f0ff;
+    border-color: #c9dbff;
+}
+
+/* Content layout: time big + seats/booked on same line */
+.slot-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.slot-time {
+    font-size: 18px;
+    font-weight: 800;
+    min-width: 54px;
+}
+
+.slot-seats {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.slot-booked {
+    font-size: 12px;
+    opacity: 0.65;
+}
+
+
+.booking {
+    position: sticky;
+    bottom: 0;
+    margin-top: 18px;
+
+    display: flex;
+    gap: 14px;
+    align-items: end;
+    flex-wrap: wrap;
+
+    padding: 12px 14px;
+    background: #fff;
+    border-top: 1px solid #eee;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.06);
+    border-radius: 14px 14px 0 0;
+}
+
+/* little summary on the left */
+.booking-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 240px;
+}
+
+.booking-summary .title {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.booking-summary .value {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* CTA button */
+.booking button {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #1e63ff;
+    background: #1e63ff;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.booking button:hover { filter: brightness(0.95); }
+
+.booking button:disabled {
+    border-color: #ddd;
+    background: #f0f0f0;
+    color: #6B6B6B;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+    body { margin: 16px; }
+
+    /* tighter grid */
+    .grid { gap: 8px; }
+
+    .hour-row {
+        grid-template-columns: 44px repeat(4, 1fr);
+        gap: 6px;
+    }
+
+    .hour-label {
+        font-size: 12px;
+        opacity: 0.75;
+    }
+
+    /* slots become compact */
+    .slot {
+        padding: 6px 8px;
+        border-radius: 10px;
+    }
+
+    .slot-line { gap: 6px; }
+
+    .slot-time {
+        font-size: 16px;
+        min-width: 0; /* let it shrink */
+    }
+
+    /* hide extra info on small screens */
+    .slot-seats,
+    .slot-booked {
+        display: none;
+    }
+
+    /* CTA bar becomes tighter */
+    .booking {
+        padding: 10px 12px;
+        gap: 10px;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .booking-summary { min-width: 180px; }
+    .booking-summary .value { font-size: 16px; }
+
+    .arch-picker select { min-width: 180px; }
+}
+
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+/* Right side architecture picker */
+.arch-picker {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.arch-picker select {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    min-width: 260px;
+    background: #fff;
+}
+
+.arch-picker select:hover {
+    border-color: #bbb;
+}

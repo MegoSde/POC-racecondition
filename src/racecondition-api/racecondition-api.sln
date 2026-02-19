@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "racecondition-api", "racecondition-api.csproj", "{D20CDAF5-CB17-4614-8122-C80FD08C766B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D20CDAF5-CB17-4614-8122-C80FD08C766B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D20CDAF5-CB17-4614-8122-C80FD08C766B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D20CDAF5-CB17-4614-8122-C80FD08C766B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D20CDAF5-CB17-4614-8122-C80FD08C766B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

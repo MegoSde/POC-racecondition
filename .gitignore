@@ -1,0 +1,7 @@
+".idea/" 
+/nginx/certs/
+/src/racecondition-api/appsettings.Development.json
+/src/racecondition-api/obj/
+/src/racecondition-api/bin/
+/src/racecondition-api/.idea/
+/.idea/
